@@ -1,6 +1,6 @@
 // Service worker: guarda el juego para que funcione sin conexión.
-const CACHE='friends-stars-v12';
-const FILES=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./vendor/supabase.js'];
+const CACHE='friends-stars-v16';
+const FILES=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./vendor/supabase.js','./characters.js?v=1'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
 self.addEventListener('fetch',e=>{
